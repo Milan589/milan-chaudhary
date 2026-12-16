@@ -1,14 +1,13 @@
-
 import Link from "next/link";
 import {
   Building2,
-  Download,
   Github,
   Linkedin,
   Mail,
   MapPin,
 } from "lucide-react";
 import { profile } from "@/data/profile";
+import DownloadCVButton from "@/app/cv/components/download-cv-button";
 
 const iconProps = { size: 17, strokeWidth: 1.8, "aria-hidden": true } as const;
 
@@ -82,14 +81,7 @@ export default function Sidebar() {
           </a>
         </div>
 
-        <a
-          className="btn btn-dark side-cv"
-          href={profile.cvPdf}
-          download={`${profile.name}-resume.pdf`}
-        >
-          <Download size={17} aria-hidden="true" />
-          Download CV
-        </a>
+        <DownloadCVButton />
       </div>
     </aside>
   );
